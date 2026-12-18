@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Salmania / سيلمانا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-red: #e50914;
+            --accent-blue: #0088cc;
+            --card-bg: #111;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 70px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            background: #000;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 38px;
+            height: 38px;
+            background: #141414;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .menu-btn, .settings-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 250px;
+            height: 100%;
+            background-color: #141414;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            transition: left 0.3s ease;
+            z-index: 1001;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .dev-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .social-icons a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        /* Pages */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero Banner - Widescreen Mobile */
+        .hero-banner {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding: 15px;
+            box-sizing: border-box;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 10%, transparent 60%);
+        }
+
+        .hero-banner img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: 20px;
+            margin: 0 0 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-rating {
+            color: gold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-watch {
+            background-color: var(--accent-red);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .btn-yt {
+            background-color: #ff0000;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Carousels */
+        .section-title {
+            font-size: 18px;
+            margin: 20px 15px 10px;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 0 15px;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            width: 130px;
+            background-color: #141414;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .card h4 {
+            margin: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(229, 9, 20, 0.92);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .category-card {
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Search Page */
+        .search-container {
+            padding: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background: #111;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #000;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #222;
+            z-index: 999;
+        }
+
+        .nav-item {
+            color: #555;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+        }
+
+        .nav-item i {
+            font-size: 19px;
+        }
+
+        .nav-item.active {
+            color: white;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 25px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 330px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .modal-btn {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: #000;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        .paid-fields {
+            display: none;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            color: #ccc;
+            margin-top: 6px;
+        }
+
+        .payment-info-box {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .sub-grid .card {
+            width: 100%;
+        }
+
+        .account-box {
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="logo-circle"><i class="fa fa-play" style="color: red; font-size: 16px;"></i></div>
+            <span class="brand-name">Al-Salmania / سيلمانا</span>
+        </div>
+        <button class="settings-btn" onclick="openModal('adminPanel')"><i class="fa fa-cog"></i></button>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-times" style="border: 2px solid white; border-radius: 50%; padding: 5px;"></i></button>
+        <div class="dev-info">
+            <h3>المطور أحمد علي</h3>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i> فيسبوك</a>
+            <a href="#"><i class="fa-brands fa-instagram"></i> إنستغرام</a>
+            <a href="#"><i class="fa-brands fa-telegram"></i> تلغرام</a>
+            <a href="https://wa.me/9647821291268"><i class="fa-brands fa-whatsapp"></i> واتساب 1</a>
+            <a href="https://wa.me/9647732624795"><i class="fa-brands fa-whatsapp"></i> واتساب 2</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home Section -->
+        <div id="home-section" class="page-section active">
+            <div class="hero-banner" style="background-image: url('https://picsum.photos/800/450');">
+                <div class="hero-content">
+                    <h2 class="hero-title">الفيلم الأحدث</h2>
+                    <div class="hero-rating"><i class="fa fa-star"></i> 4.8</div>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-watch"><i class="fa fa-play"></i> مشاهدة</a>
+                        <a href="https://www.youtube.com" target="_blank" class="btn btn-yt"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">الأحدث (مجاني)</h3>
+            <div class="carousel" id="latest-carousel">
+                <div class="card">
+                    <img src="https://picsum.photos/300/200?random=1" alt="فيلم">
+                    <h4>الفيلم المجاني 1</h4>
+                </div>
+            </div>
+
+            <h3 class="section-title">الأكثر مشاهدة (اشتراك)</h3>
+            <div class="carousel" id="popular-carousel">
+                <div class="card" onclick="openSubscriptionModal('فيلم شائع حصري', '2000', 'SuperKey / ZainCash', '9647821291268')">
+                    <span class="price-badge"><i class="fa fa-lock"></i> 2000 د.ع</span>
+                    <img src="https://picsum.photos/300/200?random=2" alt="فيلم شائع">
+                    <h4>فيلم شائع حصري</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div id="categories-section" class="page-section">
+            <h3 class="section-title">الأقسام</h3>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterCategory('أكشن')" style="background-image: url('https://picsum.photos/300/200?random=3');">
+                    <div class="category-overlay">أكشن</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مضحك')" style="background-image: url('https://picsum.photos/300/200?random=4');">
+                    <div class="category-overlay">مضحك</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('دراما')" style="background-image: url('https://picsum.photos/300/200?random=5');">
+                    <div class="category-overlay">دراما</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('أفلام عراقية')" style="background-image: url('https://picsum.photos/300/200?random=6');">
+                    <div class="category-overlay">أفلام عراقية</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مسلسلات برمجيات')" style="background-image: url('https://picsum.photos/300/200?random=7');">
+                    <div class="category-overlay">مسلسلات برمجيات</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('عراقي')" style="background-image: url('https://picsum.photos/300/200?random=8');">
+                    <div class="category-overlay">عراقي</div>
+                </div>
+                <!-- نموذج لقسم باشتراك خاص -->
+                <div class="category-card" onclick="openSubscriptionModal('باقة المسلسلات التركية الخاصة', '5000', 'SuperKey / ZainCash', '9647821291268')" style="background-image: url('https://picsum.photos/300/200?random=9');">
+                    <span class="price-badge" style="top: 5px; left: 5px;"><i class="fa fa-lock"></i> 5000 د.ع</span>
+                    <div class="category-overlay">مسلسلات تركية مدفوعة</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مسلسلات أجنبية')" style="background-image: url('https://picsum.photos/300/200?random=10');">
+                    <div class="category-overlay">مسلسلات أجنبية</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مسلسلات سيد الخواتم')" style="background-image: url('https://picsum.photos/300/200?random=11');">
+                    <div class="category-overlay">مسلسلات سيد الخواتم</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscriptions Section -->
+        <div id="subscriptions-section" class="page-section">
+            <h3 class="section-title">الاشتراكات (محتوى مدفوع)</h3>
+            <div class="sub-grid" id="subscriptions-carousel">
+                <div class="card" onclick="openSubscriptionModal('مسلسل حصري 1', '2000', 'SuperKey / ZainCash', '9647821291268')">
+                    <span class="price-badge"><i class="fa fa-lock"></i> 2000 د.ع</span>
+                    <img src="https://picsum.photos/300/200?random=12" alt="مسلسل حصري">
+                    <h4>مسلسل حصري 1</h4>
+                </div>
+                <div class="card" onclick="openSubscriptionModal('فيلم عالمي مدفوع', '5000', 'ZainCash', '9647821291268')">
+                    <span class="price-badge"><i class="fa fa-lock"></i> 5000 د.ع</span>
+                    <img src="https://picsum.photos/300/200?random=13" alt="فيلم مدفوع">
+                    <h4>فيلم عالمي مدفوع</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div id="search-section" class="page-section">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="ابحث عن فيلم أو مسلسل...">
+            </div>
+        </div>
+
+        <!-- Account Section -->
+        <div id="account-section" class="page-section">
+            <div class="account-box">
+                <h3 class="section-title">تفاصيل الحساب</h3>
+                <div id="userStatus">
+                    <p>أنت تتصفح حالياً كـ (زائر)</p>
+                    <button class="modal-btn" style="max-width: 200px; margin: auto;" onclick="openModal('userAuth')">تسجيل الدخول / إنشاء حساب</button>
+                </div>
+                <div id="userInfo" style="display:none;">
+                    <p>اسم المستخدم: <strong id="displayUsername"></strong></p>
+                    <button class="modal-btn" style="max-width: 200px; margin: auto; background-color: #333;" onclick="logoutUser()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="showSection('home-section', this)">
+            <i class="fa fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('categories-section', this)">
+            <i class="fa fa-list"></i>
+            <span>الأقسام</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('subscriptions-section', this)">
+            <i class="fa fa-crown"></i>
+            <span>الاشتراكات</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('search-section', this)">
+            <i class="fa fa-search"></i>
+            <span>بحث</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('account-section', this)">
+            <i class="fa fa-user"></i>
+            <span>الحساب</span>
+        </a>
+    </nav>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminAuth">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('adminAuth')">&times;</button>
+            <h3>تسجيل الدخول للمدير</h3>
+            <input type="password" id="adminCode" placeholder="أدخل الرمز...">
+            <button class="modal-btn" onclick="checkAuth()">دخول</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminPanel">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('adminPanel')">&times;</button>
+            <h3 style="margin-top:0;">لوحة التحكم والإدارة</h3>
+            <p style="font-size: 13px; color: #bbb;">أضف تفاصيل الفيلم أو المسلسل الجديد</p>
+            <input type="text" id="movieTitle" placeholder="اسم الفيلم أو المسلسل...">
+            <input type="file" id="videoFile" accept="video/*">
+
+            <label class="field-label" for="contentType" style="text-align:right;">نوع العرض:</label>
+            <select id="contentType" onchange="togglePaidFields()">
+                <option value="free">مجاني</option>
+                <option value="paid">اشتراك (مدفوع)</option>
+            </select>
+
+            <div class="paid-fields" id="paidFields">
+                <label class="field-label" for="pricePreset">السعر (دينار عراقي):</label>
+                <select id="pricePreset" onchange="syncCustomPrice()">
+                    <option value="1000">1000 د.ع</option>
+                    <option value="2000">2000 د.ع</option>
+                    <option value="5000">5000 د.ع</option>
+                    <option value="custom">سعر مخصص...</option>
+                </select>
+                <input type="number" id="customPrice" placeholder="أدخل السعر بالدينار..." value="1000" style="display:none;">
+
+                <label class="field-label" for="paymentMethod">طريقة الدفع:</label>
+                <select id="paymentMethod">
+                    <option value="SuperKey / سوبر كي">SuperKey / سوبر كي</option>
+                    <option value="ZainCash / زين كاش">ZainCash / زين كاش</option>
+                    <option value="MasterCard / ماستر كارد">MasterCard / ماستر كارد</option>
+                </select>
+
+                <label class="field-label" for="paymentNumber">رقم الدفع / المحفظة:</label>
+                <input type="text" id="paymentNumber" placeholder="مثال: 9647821291268" value="9647821291268">
+            </div>
+
+            <button class="modal-btn" onclick="uploadMovie()">نشر المحتوى</button>
+        </div>
+    </div>
+
+    <!-- User Login Modal -->
+    <div class="modal" id="userAuth">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('userAuth')">&times;</button>
+            <h3>تسجيل الدخول / إنشاء حساب</h3>
+            <p style="font-size: 12px; color: #888;">أدخل اسم مستخدم للحصول على معرف خاص لتفعيل الاشتراكات.</p>
+            <input type="text" id="usernameInput" placeholder="اسم المستخدم...">
+            <button class="modal-btn" onclick="loginUser()">تأكيد</button>
+        </div>
+    </div>
+
+    <!-- Subscription / Payment Modal -->
+    <div class="modal" id="subscriptionModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('subscriptionModal')">&times;</button>
+            <h3 style="margin-top:0;"><i class="fa fa-lock" style="color: gold;"></i> محتوى باشتراك</h3>
+            <p id="subMovieTitle" style="font-weight:bold; margin:8px 0;"></p>
+            <div class="payment-info-box">
+                <div>السعر: <strong id="subMoviePrice"></strong> دينار عراقي</div>
+                <div>طريقة الدفع: <strong id="subPaymentMethod"></strong></div>
+                <div>رقم التحويل: <strong id="subPaymentNumber" dir="ltr"></strong></div>
+            </div>
+            <p id="subInstruction" style="font-size:12px; color:#aaa; margin:6px 0;">بعد التحويل، تواصل عبر واتساب مع ذكر اسم المستخدم الخاص بك لتفعيل المشاهدة.</p>
+            <a id="subWhatsappLink" href="#" target="_blank" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> تفعيل عبر واتساب
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function openModal(id) {
+            if (id === 'adminPanel') {
+                document.getElementById('adminAuth').style.display = 'flex';
+            } else {
+                document.getElementById(id).style.display = 'flex';
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function checkAuth() {
+            const code = document.getElementById('adminCode').value;
+            if (code === '123456789') {
+                document.getElementById('adminAuth').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'flex';
+                document.getElementById('adminCode').value = '';
+            } else {
+                alert('رمز خاطئ');
+            }
+        }
+
+        function togglePaidFields() {
+            const type = document.getElementById('contentType').value;
+            document.getElementById('paidFields').style.display = (type === 'paid') ? 'block' : 'none';
+        }
+
+        function syncCustomPrice() {
+            const preset = document.getElementById('pricePreset').value;
+            const customInput = document.getElementById('customPrice');
+            if (preset === 'custom') {
+                customInput.style.display = 'block';
+                customInput.value = '';
+            } else {
+                customInput.style.display = 'none';
+                customInput.value = preset;
+            }
+        }
+
+        function uploadMovie() {
+            const title = document.getElementById('movieTitle').value.trim();
+            const fileInput = document.getElementById('videoFile');
+            const contentType = document.getElementById('contentType').value;
+
+            if (!title || fileInput.files.length === 0) {
+                alert("يرجى إدخال الاسم واختيار الملف");
+                return;
+            }
+
+            if (contentType === 'paid') {
+                const preset = document.getElementById('pricePreset').value;
+                const price = (preset === 'custom') ? document.getElementById('customPrice').value.trim() : preset;
+                const method = document.getElementById('paymentMethod').value;
+                const number = document.getElementById('paymentNumber').value.trim() || '9647821291268';
+
+                if (!price || Number(price) <= 0) {
+                    alert("يرجى إدخال سعر صحيح بالدينار العراقي");
+                    return;
+                }
+
+                const subContainer = document.getElementById('subscriptions-carousel');
+                const newCard = document.createElement('div');
+                newCard.className = 'card';
+                newCard.innerHTML = `<span class="price-badge"><i class="fa fa-lock"></i> ${price} د.ع</span><img src="https://picsum.photos/300/200?random=${Date.now()}" alt="${title}"><h4>${title}</h4>`;
+                newCard.onclick = function() {
+                    openSubscriptionModal(title, price, method, number);
+                };
+                subContainer.appendChild(newCard);
+                alert("تم نشر المحتوى في قسم الاشتراكات بنجاح");
+            } else {
+                const carousel = document.getElementById('latest-carousel');
+                const newCard = document.createElement('div');
+                newCard.className = 'card';
+                newCard.innerHTML = `<img src="https://picsum.photos/300/200?random=${Date.now()}" alt="${title}"><h4>${title}</h4>`;
+                carousel.appendChild(newCard);
+                alert("تم النشر بنجاح");
+            }
+
+            document.getElementById('movieTitle').value = "";
+            fileInput.value = "";
+            document.getElementById('contentType').value = "free";
+            togglePaidFields();
+        }
+
+        function loginUser() {
+            const username = document.getElementById('usernameInput').value.trim();
+            if (username) {
+                localStorage.setItem('salmania_user', username);
+                document.getElementById('displayUsername').textContent = username;
+                document.getElementById('userStatus').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+                closeModal('userAuth');
+                document.getElementById('usernameInput').value = '';
+                alert("تم تسجيل الدخول بنجاح");
+            } else {
+                alert("يرجى إدخال اسم المستخدم");
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('salmania_user');
+            document.getElementById('userStatus').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+            alert("تم تسجيل الخروج");
+        }
+
+        // Check user session on load
+        window.onload = function() {
+            const savedUser = localStorage.getItem('salmania_user');
+            if (savedUser) {
+                document.getElementById('displayUsername').textContent = savedUser;
+                document.getElementById('userStatus').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+            }
+        };
+
+        function openSubscriptionModal(title, price, method, number) {
+            document.getElementById('subMovieTitle').textContent = title;
+            document.getElementById('subMoviePrice').textContent = price;
+            document.getElementById('subPaymentMethod').textContent = method;
+            document.getElementById('subPaymentNumber').textContent = number;
+
+            const savedUser = localStorage.getItem('salmania_user');
+            const userText = savedUser ? ` (اسم المستخدم: ${savedUser})` : '';
+
+            const message = encodeURIComponent(`مرحباً، أرغب بتفعيل الاشتراك لمشاهدة: ${title} (${price} دينار عراقي) عبر ${method}${userText}.`);
+            document.getElementById('subWhatsappLink').href = `https://wa.me/9647821291268?text=${message}`;
+            openModal('subscriptionModal');
+        }
+
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function filterCategory(category) {
+            alert("تم اختيار القسم: " + category);
+        }
+    </script>
+</body>
+</html>
